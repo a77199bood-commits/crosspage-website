@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossPage — Social media, reimagined.</title>
+<meta name="description" content="Follow people. Choose what you read and see.">
+<meta name="theme-color" content="#171717">
+<style>
+:root{--iv:#f5f1e8;--ink:#171717;--red:#b52332}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--iv);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+header{max-width:1400px;margin:auto;padding:25px clamp(24px,5vw,80px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff25}
+.dark{background:var(--ink);color:var(--iv);overflow:hidden}
+.brand{display:inline-flex;align-items:center;gap:12px;font-family:Georgia,serif;font-weight:bold;font-size:clamp(25px,3vw,36px);letter-spacing:-2px}
+.mark{width:43px;height:43px;background:var(--red);border-radius:7px;display:grid;place-items:center;color:#fff;position:relative;font:34px Georgia,serif}
+.mark:after{content:'';width:6px;height:6px;background:var(--ink);position:absolute;right:6px;bottom:6px;border-radius:50%}
+nav{display:flex;align-items:center;gap:30px;font-size:13px}
+nav a:hover{color:#eab0b6}
+.contact{border:1px solid #ffffff66;padding:12px 18px;border-radius:3px}
+.hero{max-width:1400px;margin:auto;min-height:670px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:60px;padding:80px clamp(24px,5vw,80px) 110px}
+.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.19em;text-transform:uppercase;color:#e1939c;display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:'';height:1px;width:25px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(58px,7vw,112px);line-height:.94;letter-spacing:-.07em;margin:24px 0;max-width:800px}
+h1 em{color:#ebc9c8}
+.lead{font-size:clamp(17px,2vw,22px);line-height:1.5;color:#d4cec3;max-width:550px;margin-bottom:28px}
+.button{display:inline-flex;padding:16px 24px;color:#fff;background:var(--red);font-size:14px;font-weight:bold;border-radius:2px;transition:transform .2s,background .2s}
+.button:hover{background:#961d2a;transform:translateY(-2px)}
+.stage{position:relative;height:470px;display:grid;place-items:center;isolation:isolate}
+.stage:before{content:'';position:absolute;width:90%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff22;box-shadow:0 0 0 35px #ffffff06,0 0 0 70px #ffffff04;z-index:-1}
+.stage:after{content:'§';position:absolute;font-family:Georgia,serif;font-size:300px;color:#b5233226;right:-20px;bottom:-20px;z-index:-1;line-height:1}
+.paper{width:min(83%,320px);height:410px;background:#e4dcd0;color:var(--ink);border:1px solid #fff2;position:absolute;box-shadow:0 30px 85px #0009;transform:rotate(-8deg) translate(-20px,6px);animation:floatback 7s ease-in-out infinite}
+.paper.front{background:var(--iv);padding:22px;transform:rotate(7deg) translate(24px,-6px);animation:floatfront 7s ease-in-out infinite;display:flex;flex-direction:column;justify-content:space-between}
+.masthead{font: bold 28px Georgia,serif;letter-spacing:-1.4px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.type{font:clamp(37px,4.4vw,55px)/.98 Georgia,serif;letter-spacing:-.065em}
+.type em{color:var(--red)}
+.paper-rule{border-top:1px solid var(--ink);padding-top:12px;display:flex;gap:8px;align-items:center;font-size:10px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
+.paper-rule span{height:24px;width:24px;display:grid;place-items:center;background:var(--red);color:white;font:20px Georgia,serif}
+.paper.back{padding:25px;display:flex;align-items:flex-start;justify-content:end;flex-direction:column;font:italic 35px/1 Georgia,serif}
+.paper.back:before{content:'';position:absolute;inset:28px;border:1px solid var(--ink);opacity:.25}
+.ribbon{background:var(--red);color:#fff;padding:17px 24px;text-align:center;font-size:clamp(16px,2vw,22px);font-family:Georgia,serif}
+.wrap{max-width:1400px;margin:auto;padding:clamp(65px,8vw,125px) clamp(24px,5vw,80px)}
+.intro{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:start}
+.section-label{color:var(--red);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
+h2{font-size:clamp(42px,5vw,78px);line-height:1.04;letter-spacing:-.06em}
+.copy{font-size:21px;color:#4d4b47;line-height:1.6;max-width:620px}
+.copy p+p{margin-top:20px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #c6bfb3;border-bottom:1px solid #c6bfb3;margin-top:70px}
+.value{padding:30px 26px 35px 0}
+.value+.value{padding-left:28px;border-left:1px solid #c6bfb3}
+.value h3{font-size:30px;margin-bottom:14px;letter-spacing:-.03em}
+.value p{color:#5c5954;font-size:16px;line-height:1.6}
+.closing{background:#e8e1d5;border-top:1px solid #d4cdc1}
+.closing .wrap{display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:end}
+.closing p{font-size:19px;line-height:1.6;margin-bottom:22px;color:#4d4b47}
+.status{margin-top:22px;font-size:13px;color:#615c54}
+.status:before{content:'';display:inline-block;border-radius:50%;width:7px;height:7px;background:var(--red);margin-right:7px}
+footer{background:var(--ink);color:#e0d9cd;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px clamp(24px,5vw,80px);font-size:12px}
+footer .brand{font-size:24px}
+footer .mark{width:28px;height:28px;font-size:24px}
+footer .mark:after{width:4px;height:4px;bottom:4px;right:4px}
+.ar{font-size:17px}
+.hero-copy{animation:enter .9s ease both}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.visible{opacity:1;transform:none}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes floatfront{50%{transform:rotate(4deg) translate(17px,-15px)}
+}
+@keyframes floatback{50%{transform:rotate(-10deg) translate(-28px,12px)}
+}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:55px;padding-bottom:50px;min-height:auto}
+.stage{height:365px}
+.paper{height:320px;width:230px}
+.paper.front{padding:18px}
+.masthead{font-size:23px}
+.type{font-size:39px}
+.intro,.closing .wrap{grid-template-columns:1fr;gap:24px}
+.values{margin-top:40px}
+footer{flex-wrap:wrap}
+nav{gap:15px}
+nav .nav-about{display:none}
+}
+@media(max-width:520px){header{padding:18px 22px}
+.mark{width:36px;height:36px;font-size:29px}
+nav .contact{padding:9px 12px;font-size:12px}
+.hero{padding:48px 22px}
+.hero h1{font-size:clamp(48px,15vw,62px)}
+.stage{height:345px}
+.values{grid-template-columns:1fr}
+.value,.value+.value{padding:24px 0;border-left:none}
+.value+.value{border-top:1px solid #c6bfb3}
+footer{align-items:flex-start}
+.ar{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*,*:before,*:after{animation:none!important;transition:none!important}
+.js .reveal{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+<div class="dark">
+<header>
+<a class="brand" href="#top" aria-label="CrossPage home">
+<span class="mark">§</span>CrossPage</a>
+<nav aria-label="Main">
+<a class="nav-about" href="#vision">Our vision</a>
+<a class="contact" href="#partnerships">Get in touch</a>
+</nav>
+</header>
+<main id="top" class="hero">
+<div class="hero-copy">
+<p class="eyebrow">A new editorial social experience</p>
+<h1>Social media,<br>
+<em>reimagined.</em>
+</h1>
+<p class="lead">A fresh way to discover people, ideas and stories. The character of a magazine meets the connection of a social network.</p>
+<a class="button" href="#vision">Discover CrossPage</a>
+</div>
+<div class="stage" aria-label="Editorial brand illustration">
+<div class="paper back" aria-hidden="true">A new<br>chapter.</div>
+<div class="paper front">
+<div class="masthead">CrossPage.</div>
+<p class="type">Follow<br>people.<br>
+<em>Choose</em>
+<br>what you<br>read and see.</p>
+<div class="paper-rule">
+<span>§</span> The CrossPage philosophy</div>
+</div>
+</div>
+</main>
+</div>
+<div class="ribbon">Follow people. Choose what you read and see.</div>
+<section id="vision" class="wrap">
+<div class="intro reveal">
+<div>
+<p class="section-label">Our vision</p>
+<h2>A more meaningful way to connect.</h2>
+</div>
+<div class="copy">
+<p>We believe the experience of discovering stories should feel as distinctive as the people who share them.</p>
+<p>CrossPage is developing an editorial-inspired social platform for readers, independent creators and media organizations.</p>
+</div>
+</div>
+<div class="values reveal">
+<article class="value">
+<h3>For readers.</h3>
+<p>Discover people and stories in an engaging reading experience.</p>
+</article>
+<article class="value">
+<h3>For creators.</h3>
+<p>Build a recognizable identity and connect with your audience.</p>
+</article>
+<article class="value">
+<h3>For publishers.</h3>
+<p>Explore new opportunities for editorial distribution and engagement.</p>
+</article>
+</div>
+</section>
+<section id="partnerships" class="closing">
+<div class="wrap reveal">
+<div>
+<p class="section-label">Partnerships</p>
+<h2>Let’s write the next chapter.</h2>
+<div class="status">Currently in early-stage development</div>
+</div>
+<div>
+<p>We welcome conversations with media organizations, venture builders and early-stage ecosystem partners.</p>
+<a class="button" href="mailto:crosspageapp@gmail.com">Contact CrossPage</a>
+</div>
+</div>
+</section>
+<footer>
+<a class="brand" href="#top">
+<span class="mark">§</span>CrossPage</a>
+<span class="ar" lang="ar" dir="rtl">تابع الأشخاص، واختر ما تقرأه وتراه.</span>
+<span>© 2026 CrossPage</span>
+</footer>
+<script>document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+}
+}
+,{threshold:.1}
+);document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));</script>
+</body>
+</html>
